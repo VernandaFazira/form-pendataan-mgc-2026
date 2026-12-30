@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Pendataan Proyek Personel — CV Multi Graha Consultan (2026)</title>
+  <style>
+    :root {
+      --navy: #17365D;
+      --blue: #1F4E78;
+      --lightblue: #D9EAF7;
+      --bg: #F4F7FA;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --warn-bg: #FEF9C3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .header p { margin: 0; font-size: 0.92rem; opacity: 0.9; }
+    .container {
+      max-width: 880px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      color: var(--navy);
+      border-bottom: 2px solid var(--lightblue);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; }
+    label { font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--blue);
+      border-color: var(--blue);
+    }
+    textarea { min-height: 72px; resize: vertical; }
+    .project-card {
+      border: 1.5px solid #94A3B8;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: #FAFBFD;
+    }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .project-badge {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-add { background: var(--lightblue); color: var(--navy); border: 1px solid var(--blue); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: #FEE2E2; color: #991B1B; padding: 6px 10px; font-size: 0.8rem; }
+    .btn-secondary { background: #E2E8F0; color: #1E293B; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .notice {
+      background: var(--warn-bg);
+      border-left: 4px solid #CA8A04;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #F1F5F9;
+      color: #334155;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .wa-preview {
+      background: #EFEAE2;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #DDD6CC;
+    }
+    .wa-bubble {
+      background: #DCF8C6;
+      color: #111827;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      max-height: 360px;
+      overflow: auto;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    table.preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 780px;
+    }
+    table.preview-table th {
+      background: var(--blue);
+      color: #fff;
+      text-align: left;
+      padding: 10px 12px;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+    }
+    table.preview-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: top;
+    }
+    table.preview-table tr:nth-child(even) td { background: #F8FAFC; }
+    .badge-role {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--lightblue);
+      color: var(--navy);
+    }
+    .toast {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>FORM PENDATAAN PROYEK PERSONEL — 2026</h1>
+    <p>CV Mukti Graha Consultan • Isi identitas 1x, lalu tambahkan semua proyek yang Anda pegang</p>
+  </div>
+
+  <div class="container">
+    <div class="notice">
+      <strong>Cara pakai cepat:</strong> Isi data diri di bagian atas sekali saja. Jika memegang lebih dari 1 proyek, klik <strong>+ Tambah Proyek Lain</strong>. Setelah selesai, klik <strong>Download CSV (Untuk Excel)</strong> atau <strong>Salin Ringkasan WA</strong> untuk dikirim ke admin.
+    </div>
+
+    <form id="pendataanForm">
+      <div class="card">
+        <h2 class="card-title">1. Identitas Personel (Diisi 1x)</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="namaPersonel">Nama Lengkap *</label>
+            <input type="text" id="namaPersonel" required placeholder="Contoh: Budi Santoso" />
+          </div>
+          <div class="field">
+            <label for="jabatan">Jabatan / Keahlian *</label>
+            <input type="text" id="jabatan" required placeholder="Contoh: Team Leader / Ahli Sipil" />
+          </div>
+          <div class="field">
+            <label for="ska">No. SKA / SKK</label>
+            <input type="text" id="ska" placeholder="Opsional" />
+          </div>
+          <div class="field">
+            <label for="kontak">No. WA / Kontak *</label>
+            <input type="text" id="kontak" required placeholder="08xxxxxxxxxx" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">
+          <span>2. Daftar Proyek yang Dipegang</span>
+          <span id="projectCount" style="font-size:0.85rem;color:var(--muted);">1 Proyek</span>
+        </h2>
+
+        <div id="projectsContainer"></div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-add" id="addProjectBtn">+ Tambah Proyek Lain</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">3. Kirim / Export Hasil</h2>
+        <div class="actions">
+          <button type="submit" class="btn btn-success">Download CSV (Untuk Excel)</button>
+          <button type="button" class="btn btn-primary" id="copyWaBtn">Salin Ringkasan WA</button>
+          <button type="button" class="btn btn-secondary" id="copyTableBtn">Salin Baris Excel</button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">Reset Form</button>
+        </div>
+        <div class="toast" id="toastMsg"></div>
+        <div class="hint">
+          Opsional (untuk admin): Anda bisa menghubungkan form ini ke Google Sheets via Google Apps Script pada variabel <code>APPS_SCRIPT_URL</code> di bagian bawah file HTML.
+        </div>
+      </div>
+    </form>
+
+    <div class="card">
+      <h2 class="card-title">
+        <span>Pratinjau Output</span>
+        <div class="tabs" style="margin:0;">
+          <button type="button" class="tab-btn active" id="tabWa">Ringkasan WA</button>
+          <button type="button" class="tab-btn" id="tabTable">Tabel Rekap</button>
+        </div>
+      </h2>
+
+      <div id="panelWa" class="wa-preview">
+        <div class="wa-bubble" id="waPreviewBox">Belum ada data. Isi form lalu klik Salin Ringkasan WA atau Download CSV.</div>
+      </div>
+
+      <div id="panelTable" class="table-wrap" style="display:none;">
+        <table class="preview-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Personel</th>
+              <th>Peran</th>
+              <th>Kode</th>
+              <th>Nama Proyek</th>
+              <th>Instansi & Lokasi</th>
+              <th>Kontrak & Tanggal</th>
+              <th>Nilai (Rp)</th>
+              <th>Status</th>
+              <th>Arsip</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody id="tablePreviewBody">
+            <tr><td colspan="11" style="text-align:center;color:var(--muted);padding:18px;">Belum ada data.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = ""; // Opsional: isi URL Web App Google Apps Script jika ingin auto-kirim ke Google Sheets
+
+    const projectsContainer = document.getElementById("projectsContainer");
+    const projectCount = document.getElementById("projectCount");
+    const waPreviewBox = document.getElementById("waPreviewBox");
+    const tablePreviewBody = document.getElementById("tablePreviewBody");
+    const toastMsg = document.getElementById("toastMsg");
+    const panelWa = document.getElementById("panelWa");
+    const panelTable = document.getElementById("panelTable");
+    const tabWa = document.getElementById("tabWa");
+    const tabTable = document.getElementById("tabTable");
+    let projectIndex = 0;
+
+    function switchTab(mode) {
+      const isWa = mode === "wa";
+      panelWa.style.display = isWa ? "block" : "none";
+      panelTable.style.display = isWa ? "none" : "block";
+      tabWa.classList.toggle("active", isWa);
+      tabTable.classList.toggle("active", !isWa);
+    }
+
+    tabWa.addEventListener("click", () => switchTab("wa"));
+    tabTable.addEventListener("click", () => switchTab("table"));
+
+    function showToast(text) {
+      toastMsg.textContent = text;
+      toastMsg.style.display = "block";
+      setTimeout(() => { toastMsg.style.display = "none"; }, 3500);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatRupiah(val) {
+      const num = Number(val || 0);
+      return "Rp " + num.toLocaleString("id-ID");
+    }
+
+    function createProjectCard() {
+      projectIndex += 1;
+      const idx = projectIndex;
+      const div = document.createElement("div");
+      div.className = "project-card";
+      div.dataset.index = idx;
+      div.innerHTML = `
+        <div class="project-header">
+          <span class="project-badge">Proyek #${idx}</span>
+          <button type="button" class="btn btn-danger remove-btn" onclick="removeProject(this)">Hapus</button>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label>Kode Proyek</label>
+            <input type="text" class="p-kode" placeholder="Contoh: MGC-2026-01" />
+          </div>
+          <div class="field">
+            <label>Nama Proyek *</label>
+            <input type="text" class="p-nama" required placeholder="Nama pekerjaan/proyek" />
+          </div>
+          <div class="field">
+            <label>Peran di Proyek *</label>
+            <select class="p-peran" required>
+              <option value="">-- Pilih Peran --</option>
+              <option value="Perencanaan">Perencanaan</option>
+              <option value="Pengawasan">Pengawasan</option>
+              <option value="Perencanaan & Pengawasan">Perencanaan & Pengawasan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Lokasi</label>
+            <input type="text" class="p-lokasi" placeholder="Kab/Kota / Kecamatan" />
+          </div>
+          <div class="field">
+            <label>Instansi / Klien</label>
+            <input type="text" class="p-instansi" placeholder="Dinas / Perusahaan" />
+          </div>
+          <div class="field">
+            <label>No. Kontrak / SPK</label>
+            <input type="text" class="p-kontrak" placeholder="Nomor kontrak" />
+          </div>
+          <div class="field">
+            <label>Tanggal Kontrak</label>
+            <input type="date" class="p-tanggal" />
+          </div>
+          <div class="field">
+            <label>Nilai Pekerjaan (Rp)</label>
+            <input type="number" class="p-nilai" min="0" step="1" placeholder="Contoh: 150000000" />
+          </div>
+          <div class="field">
+            <label>Status Proyek</label>
+            <select class="p-status">
+              <option value="Belum dikonfirmasi">Belum dikonfirmasi</option>
+              <option value="Persiapan">Persiapan</option>
+              <option value="Berjalan">Berjalan</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Ditunda">Ditunda</option>
+              <option value="Dibatalkan">Dibatalkan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Status Arsip (Kontrak/Laporan/Dok/BAST)</label>
+            <select class="p-arsip">
+              <option value="Belum lengkap">Belum lengkap</option>
+              <option value="Lengkap">Lengkap</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label>Link Folder / Drive Proyek</label>
+            <input type="url" class="p-link" placeholder="https://drive.google.com/..." />
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label>Keterangan / Catatan</label>
+            <textarea class="p-ket" placeholder="Catatan tambahan, progres, atau kendala arsip"></textarea>
+          </div>
+        </div>
+      `;
+      projectsContainer.appendChild(div);
+      div.querySelectorAll("input, select, textarea").forEach(el => {
+        el.addEventListener("input", () => {
+          const { personel, rows } = collectData();
+          renderPreview(personel, rows);
+        });
+        el.addEventListener("change", () => {
+          const { personel, rows } = collectData();
+          renderPreview(personel, rows);
+        });
+      });
+      updateCountAndRemoveButtons();
+    }
+
+    function removeProject(btn) {
+      if (projectsContainer.children.length <= 1) return;
+      btn.closest(".project-card").remove();
+      updateCountAndRemoveButtons();
+      const { personel, rows } = collectData();
+      renderPreview(personel, rows);
+    }
+
+    function updateCountAndRemoveButtons() {
+      const cards = projectsContainer.querySelectorAll(".project-card");
+      projectCount.textContent = `${cards.length} Proyek`;
+      cards.forEach((card, i) => {
+        card.querySelector(".project-badge").textContent = `Proyek #${i + 1}`;
+        card.querySelector(".remove-btn").style.display = cards.length === 1 ? "none" : "inline-flex";
+      });
+    }
+
+    function collectData() {
+      const personel = {
+        nama: document.getElementById("namaPersonel").value.trim(),
+        jabatan: document.getElementById("jabatan").value.trim(),
+        ska: document.getElementById("ska").value.trim(),
+        kontak: document.getElementById("kontak").value.trim(),
+      };
+      const rows = [];
+      projectsContainer.querySelectorAll(".project-card").forEach((card, i) => {
+        rows.push({
+          no: i + 1,
+          nama_personel: personel.nama,
+          jabatan: personel.jabatan,
+          ska: personel.ska,
+          kontak: personel.kontak,
+          kode_proyek: card.querySelector(".p-kode").value.trim(),
+          nama_proyek: card.querySelector(".p-nama").value.trim(),
+          peran: card.querySelector(".p-peran").value,
+          lokasi: card.querySelector(".p-lokasi").value.trim(),
+          instansi: card.querySelector(".p-instansi").value.trim(),
+          no_kontrak: card.querySelector(".p-kontrak").value.trim(),
+          tanggal_kontrak: card.querySelector(".p-tanggal").value,
+          nilai_rp: card.querySelector(".p-nilai").value || "0",
+          status_proyek: card.querySelector(".p-status").value,
+          status_arsip: card.querySelector(".p-arsip").value,
+          link_folder: card.querySelector(".p-link").value.trim(),
+          keterangan: card.querySelector(".p-ket").value.trim(),
+        });
+      });
+      return { personel, rows };
+    }
+
+    function escapeCsv(val) {
+      return `"${String(val ?? "").replace(/"/g, '""')}"`;
+    }
+
+    function buildCsv(rows) {
+      const headers = [
+        "No", "Nama Personel", "Jabatan/Keahlian", "No SKA/SKK", "Kontak",
+        "Kode Proyek", "Nama Proyek", "Peran", "Lokasi", "Instansi/Klien",
+        "No Kontrak", "Tanggal Kontrak", "Nilai (Rp)", "Status Proyek",
+        "Status Arsip", "Link Folder", "Keterangan"
+      ];
+      const lines = [headers.map(escapeCsv).join(",")];
+      rows.forEach(r => {
+        lines.push([
+          r.no, r.nama_personel, r.jabatan, r.ska, r.kontak,
+          r.kode_proyek, r.nama_proyek, r.peran, r.lokasi, r.instansi,
+          r.no_kontrak, r.tanggal_kontrak, r.nilai_rp, r.status_proyek,
+          r.status_arsip, r.link_folder, r.keterangan
+        ].map(escapeCsv).join(","));
+      });
+      return lines.join("\n");
+    }
+
+    function buildWaText(personel, rows) {
+      const totalNilai = rows.reduce((acc, r) => acc + (Number(r.nilai_rp) || 0), 0);
+      const lines = [
+        "*REKAP PENDATAAN PROYEK MGC 2026*",
+        `Personel  : ${personel.nama || "-"}`,
+        `Jabatan   : ${personel.jabatan || "-"}`,
+        `SKA/SKK   : ${personel.ska || "-"}`,
+        `Kontak    : ${personel.kontak || "-"}`,
+        `Jumlah    : ${rows.length} proyek`,
+        `Total Nilai: ${formatRupiah(totalNilai)}`,
+        "----------------------------------------"
+      ];
+
+      rows.forEach(r => {
+        lines.push(`${r.no}. *${r.nama_proyek || "(Belum diisi)"}*`);
+        lines.push(`   • Peran     : ${r.peran || "-"}`);
+        lines.push(`   • Kode      : ${r.kode_proyek || "-"}`);
+        lines.push(`   • Instansi  : ${r.instansi || "-"} (${r.lokasi || "-"})`);
+        lines.push(`   • Kontrak   : ${r.no_kontrak || "-"} | Tgl: ${r.tanggal_kontrak || "-"}`);
+        lines.push(`   • Nilai     : ${formatRupiah(r.nilai_rp)}`);
+        lines.push(`   • Status    : ${r.status_proyek} | Arsip: ${r.status_arsip}`);
+        if (r.link_folder) lines.push(`   • Drive     : ${r.link_folder}`);
+        if (r.keterangan) lines.push(`   • Catatan   : ${r.keterangan}`);
+        lines.push("");
+      });
+
+      return lines.join("\n").trim();
+    }
+
+    function buildTsvText(rows) {
+      const headers = [
+        "Nama Personel", "Jabatan", "No SKA/SKK", "Kontak", "Kode Proyek",
+        "Nama Proyek", "Peran", "Lokasi", "Instansi", "No Kontrak",
+        "Tanggal Kontrak", "Nilai (Rp)", "Status Proyek", "Status Arsip", "Link Folder", "Keterangan"
+      ];
+      return [
+        headers.join("\t"),
+        ...rows.map(r => [
+          r.nama_personel, r.jabatan, r.ska, r.kontak, r.kode_proyek,
+          r.nama_proyek, r.peran, r.lokasi, r.instansi, r.no_kontrak,
+          r.tanggal_kontrak, r.nilai_rp, r.status_proyek, r.status_arsip, r.link_folder, r.keterangan
+        ].join("\t"))
+      ].join("\n");
+    }
+
+    function renderPreview(personel, rows) {
+      waPreviewBox.textContent = buildWaText(personel, rows);
+      tablePreviewBody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.no}</td>
+          <td><strong>${escapeHtml(r.nama_personel || "-")}</strong><br><span style="color:var(--muted);font-size:0.78rem;">${escapeHtml(r.jabatan || "")}</span></td>
+          <td><span class="badge-role">${escapeHtml(r.peran || "-")}</span></td>
+          <td>${escapeHtml(r.kode_proyek || "-")}</td>
+          <td><strong>${escapeHtml(r.nama_proyek || "-")}</strong>${r.keterangan ? `<br><span style="color:var(--muted);font-size:0.78rem;">${escapeHtml(r.keterangan)}</span>` : ""}</td>
+          <td>${escapeHtml(r.instansi || "-")}<br><span style="color:var(--muted);font-size:0.78rem;">${escapeHtml(r.lokasi || "-")}</span></td>
+          <td>${escapeHtml(r.no_kontrak || "-")}<br><span style="color:var(--muted);font-size:0.78rem;">${escapeHtml(r.tanggal_kontrak || "-")}</span></td>
+          <td style="white-space:nowrap;">${formatRupiah(r.nilai_rp)}</td>
+          <td>${escapeHtml(r.status_proyek)}</td>
+          <td>${escapeHtml(r.status_arsip)}</td>
+          <td>${r.link_folder ? `<a href="${escapeHtml(r.link_folder)}" target="_blank" rel="noopener">Buka</a>` : "-"}</td>
+        </tr>
+      `).join("");
+    }
+
+    ["namaPersonel", "jabatan", "ska", "kontak"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        const { personel, rows } = collectData();
+        renderPreview(personel, rows);
+      });
+    });
+
+    document.getElementById("addProjectBtn").addEventListener("click", createProjectCard);
+
+    document.getElementById("pendataanForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { personel, rows } = collectData();
+      renderPreview(personel, rows);
+
+      const csv = buildCsv(rows);
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeName = (personel.nama || "personel").toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      a.href = url;
+      a.download = `Pendataan_Proyek_MGC_2026_${safeName}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      if (APPS_SCRIPT_URL) {
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ personel, rows })
+          });
+          showToast("CSV diunduh & data terkirim ke Google Sheets!");
+          return;
+        } catch (err) {
+          showToast("CSV diunduh (gagal kirim otomatis ke Sheets).");
+          return;
+        }
+      }
+      showToast("File CSV berhasil diunduh! Siap dibuka/di-import ke Excel.");
+    });
+
+    document.getElementById("copyWaBtn").addEventListener("click", async () => {
+      const { personel, rows } = collectData();
+      renderPreview(personel, rows);
+      switchTab("wa");
+      const text = buildWaText(personel, rows);
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Ringkasan WA rapi berhasil disalin ke clipboard!");
+      } catch {
+        showToast("Clipboard diblokir browser; silakan salin dari kotak pratinjau WA.");
+      }
+    });
+
+    document.getElementById("copyTableBtn").addEventListener("click", async () => {
+      const { personel, rows } = collectData();
+      renderPreview(personel, rows);
+      switchTab("table");
+      const tsv = buildTsvText(rows);
+      try {
+        await navigator.clipboard.writeText(tsv);
+        showToast("Baris Excel (TSV) disalin! Tinggal Ctrl+V di Excel/Sheets.");
+      } catch {
+        showToast("Clipboard diblokir browser; gunakan Download CSV.");
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("pendataanForm").reset();
+      projectsContainer.innerHTML = "";
+      projectIndex = 0;
+      createProjectCard();
+      const { personel, rows } = collectData();
+      renderPreview(personel, rows);
+      showToast("Form direset.");
+    });
+
+    createProjectCard();
+    const initial = collectData();
+    renderPreview(initial.personel, initial.rows);
+  </script>
+</body>
+</html>
